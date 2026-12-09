@@ -9,10 +9,13 @@ source = folder / "train.csv"
 if not source.is_file():
     raise SystemExit("Положи train.csv рядом с программой.")
 
-data = pd.read_csv(source, dtype={"Ticket": str})
-start_size = data.shape
+original = pd.read_csv(source, dtype={"Ticket": str})
+start_size = original.shape
+data = original.copy()  # Обрабатываем копию, не исходную таблицу.
 try:
     rows = int(input("Сколько первых строк показать? "))
+    if rows < 0:
+        raise ValueError("Число строк не может быть отрицательным.")
 except (ValueError, EOFError):
     rows = 5
 
